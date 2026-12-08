@@ -151,17 +151,7 @@
                     class="mega-menu__grid"
                     data-menu-grid-id="{{ list_id }}"
                   >
-                    {% render 'mega-menu-list',
-                      parent_link: link,
-                      id: list_id,
-                      section: section,
-                      grid_columns_count: 6,
-                      grid_columns_count_tablet: 4,
-                      grid_columns_count_collection_images: 8,
-                      menu_content_type: menu_content_type,
-                      content_aspect_ratio: ratio,
-                      image_border_radius: image_border_radius
-                    %}
+                    {% render 'instmaier-mega-menu', parent_link: link, block: block %}
                   </div>
                 </div>
               </div>
@@ -825,6 +815,16 @@
       "id": "menu",
       "label": "t:settings.menu",
       "default": "main-menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "instmaier_kitchen_image",
+      "label": "Instmaier – Küche mega menu image"
+    },
+    {
+      "type": "image_picker",
+      "id": "instmaier_bath_image",
+      "label": "Instmaier – Bad mega menu image"
     },
     {
       "type": "header",

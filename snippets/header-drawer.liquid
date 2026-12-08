@@ -91,6 +91,21 @@
           {{- 'icon-close-menu.svg' | inline_asset_content -}}
         </span>
       </button>
+      <div class="instmaier-drawer-top">
+        <a href="{{ routes.root_url }}" class="instmaier-drawer-logo">
+          {% if settings.logo != blank %}
+            {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name }}
+          {% else %}{{ shop.name | escape }}{% endif %}
+        </a>
+        {% if shop.customer_accounts_enabled %}
+          <a href="{{ routes.account_url }}" aria-label="{{ 'accessibility.account' | t | escape }}" class="instmaier-drawer-icon">{{ 'icon-account.svg' | inline_asset_content }}</a>
+        {% endif %}
+        <a href="{{ routes.cart_url }}" aria-label="{{ 'content.cart_title' | t | escape }}" class="instmaier-drawer-icon instmaier-drawer-cart">{{ 'icon-cart.svg' | inline_asset_content }}<span>{{ cart.item_count }}</span></a>
+      </div>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="instmaier-drawer-search">
+        <button type="submit" aria-label="Suchen">{{ 'icon-search.svg' | inline_asset_content }}</button>
+        <input type="search" name="q" aria-label="Wonach suchen Sie?" placeholder="Wonach suchen Sie?" value="{{ search.terms | escape }}">
+      </form>
       <nav
         class="menu-drawer__navigation"
         style="

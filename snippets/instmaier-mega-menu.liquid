@@ -1,0 +1,54 @@
+{%- liquid
+  assign promo = parent_link.object.image
+  assign handle = parent_link.title | handleize
+  if handle == 'kuche' or handle == 'kueche' or handle == 'kitchen'
+    assign promo = block.settings.instmaier_kitchen_image | default: promo
+  elsif handle == 'bad' or handle == 'bathroom'
+    assign promo = block.settings.instmaier_bath_image | default: promo
+  endif
+  assign first_child = parent_link.links.first
+  if promo == blank
+    assign promo = first_child.object.image
+  endif
+  assign group_count = parent_link.links.size
+-%}
+<div class="instmaier-mega{% if promo != blank %} instmaier-mega--image{% endif %}">
+  {% if promo != blank %}
+    <a class="instmaier-mega__promo" href="{{ first_child.url | default: parent_link.url }}">
+      {{ promo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 990px) 45vw, 100vw' }}
+      <span>{{ first_child.title | default: parent_link.title | escape }}</span>
+    </a>
+  {% endif %}
+  <div class="instmaier-mega__links">
+    {% for column in (1..3) %}
+      <div class="instmaier-mega__column">
+        {% for child in parent_link.links %}
+          {% liquid
+            assign target_column = forloop.index0 | modulo: 3 | plus: 1
+            if group_count == 5 and handle == 'kuche' or group_count == 5 and handle == 'kueche'
+              if forloop.index == 1
+                assign target_column = 1
+              elsif forloop.index == 5
+                assign target_column = 3
+              else
+                assign target_column = 2
+              endif
+            endif
+          %}
+          {% if target_column == column %}
+            <div class="instmaier-mega__group">
+              <a class="instmaier-mega__heading" href="{{ child.url }}">{{ child.title | escape }}</a>
+              {% if child.links != blank %}
+                <ul role="list">
+                  {% for grandchild in child.links %}
+                    <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

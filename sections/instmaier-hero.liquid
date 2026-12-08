@@ -1,0 +1,56 @@
+{{ 'instmaier-hero.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="instmaier-hero"
+  style="--ih-background: {{ section.settings.background }}; --ih-panel: {{ section.settings.panel_color }}; --ih-text: {{ section.settings.text_color }}; --ih-button: {{ section.settings.button_color }};"
+  {% if section.settings.heading != blank %}aria-labelledby="InstmaierHeroHeading-{{ section.id }}"{% endif %}
+>
+  <div class="instmaier-hero__frame">
+    <svg class="instmaier-hero__shape" viewBox="0 0 1352 556" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M20 0 H850 Q870 0 870 20 V80 Q870 101 891 101 H1332 Q1352 101 1352 121 V536 Q1352 556 1332 556 H678 Q658 556 658 536 V444 Q658 424 638 424 H20 Q0 424 0 404 V20 Q0 0 20 0 Z" fill="currentColor" />
+    </svg>
+
+    <div class="instmaier-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="instmaier-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1 class="instmaier-hero__heading" id="InstmaierHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <div class="instmaier-hero__description">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <a class="instmaier-hero__button" href="{{ section.settings.button_link | escape }}">{{ section.settings.button_label | escape }}</a>
+      {% endif %}
+    </div>
+
+    <div class="instmaier-hero__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '360, 540, 720, 900, 1200, 1500, 1800', sizes: '(min-width: 1000px) 44vw, 90vw', loading: 'eager', fetchpriority: 'high', class: 'instmaier-hero__image' }}
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'instmaier-hero__placeholder' }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instmaier hero",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Introductory text", "default": "instmaier: Shop für Küche & Bad" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make it. Easy." },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Küchenarmaturen, Badarmaturen, Duschsysteme, WC-Sitze und mehr.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Entdecke Bestseller" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#CCD1FF" },
+    { "type": "color", "id": "panel_color", "label": "Content panel", "default": "#FDFDFD" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#292B30" },
+    { "type": "color", "id": "button_color", "label": "Button", "default": "#FFEC8F" }
+  ],
+  "presets": [{ "name": "Instmaier hero" }]
+}
+{% endschema %}

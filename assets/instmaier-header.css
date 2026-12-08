@@ -1,0 +1,55 @@
+/* Instmaier header only. Native Horizon menu and cart scripts are unchanged. */
+#header-group .announcement-bar { background: #ffee99; }
+#header-group .announcement-bar__text { color: #333; font-family: var(--font-body--family), Arial, sans-serif; line-height: 1.15; margin: 0; }
+#header-component { --instmaier-gutter: 5.6vw; }
+#header-component .header-logo__image { width: 190px; height: auto; max-width: 100%; }
+#header-component .menu-list { --menu-horizontal-gap: 10px; }
+#header-component .menu-list__link { font-size: 18px; font-weight: 400; }
+#header-component .menu-list__list-item:hover .menu-list__link { color: #7779b3; }
+#header-component .menu-list__disclosure-icon { opacity: 0; }
+#header-component .menu-list__disclosure { width: 14px; }
+#header-component .menu-list__disclosure:focus-visible .menu-list__disclosure-icon { opacity: 1; }
+#header-component .instmaier-mega { display: grid; grid-template-columns: minmax(0,1fr); gap: 15px; grid-column: 1 / -1; width: 100%; }
+#header-component .instmaier-mega--image { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); }
+#header-component .instmaier-mega__links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+#header-component .instmaier-mega a { color: #333; text-decoration: none; }
+#header-component .instmaier-mega a:hover { text-decoration: underline; }
+#header-component .instmaier-mega__promo img { width: 100%; aspect-ratio: 607 / 247; object-fit: cover; border-radius: 15px; display: block; margin-bottom: 10px; }
+#header-component .instmaier-mega__promo span { font-size: 18px; }
+#header-component .instmaier-mega__heading { font-weight: 700; text-transform: uppercase; font-size: 16px; display: block; margin-bottom: 5px; }
+#header-component .instmaier-mega__group { margin-bottom: 15px; }
+#header-component .instmaier-mega__group ul { list-style: none; margin: 0; padding: 0; font-size: 17px; line-height: 1.1; }
+#header-component .instmaier-drawer-top, #header-component .instmaier-drawer-search { display: none; }
+@media (min-width: 750px) {
+  #header-component[data-menu-style='menu'] .header__row--top .header__columns { padding-inline: var(--instmaier-gutter); min-height: 60px; padding-block: 0; gap: 18px; }
+  #header-component[data-menu-style='menu'] .header__column--right { gap: 8px; }
+  #header-component .menu-list__submenu-inner { padding-inline: var(--instmaier-gutter); padding-block: 6px 14px; }
+  #header-component .menu-list__submenu-inner .mega-menu { width: 100%; }
+  #header-component .menu-list__submenu-inner .mega-menu__grid { display: block; }
+  #header-component[data-menu-style='menu'] .header__column--right > .search-action { order: 3; }
+  #header-component[data-menu-style='menu'] .header__column--right > header-actions { order: 2; }
+}
+@media (max-width: 749px) {
+  #header-group .announcement-bar { padding-block: 8px; }
+  #header-group .announcement-bar__text { font-size: 14px; }
+  #header-component .header__columns, #header-component[data-menu-style='drawer'] .header__columns { display: grid; grid-template-columns: minmax(0,1fr) auto 44px; grid-template-areas: 'logo actions menu'; padding-inline: 16px; min-height: 48px; }
+  #header-component .header__columns .header-logo { grid-area: logo; justify-content: flex-start; }
+  #header-component .header-logo__image { width: 145px; }
+  #header-component .header__columns .header__drawer { grid-area: menu; }
+  #header-component .header__columns header-actions { grid-area: actions; }
+  #header-component .header__columns .search-action { display: none; }
+  #header-component .header__columns .header__icon--menu { justify-content: center; }
+  #header-component .menu-drawer { width: 100vw; max-width: 100vw; height: 100dvh; background: white; color: #333; border: 0; }
+  #header-component .menu-drawer > .menu-drawer__close-button { position: absolute; right: 12px; left: auto; top: 6px; padding: 10px; z-index: 2; }
+  #header-component .instmaier-drawer-top { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 56px 6px 20px; }
+  #header-component .instmaier-drawer-logo { margin-right: auto; font-size: 20px; font-weight: 700; color: inherit; text-decoration: none; }
+  #header-component .instmaier-drawer-logo img { width: 145px; height: auto; display: block; }
+  #header-component .instmaier-drawer-icon { color: inherit; display: flex; position: relative; align-items: center; }
+  #header-component .instmaier-drawer-icon svg { width: 23px; height: 23px; }
+  #header-component .instmaier-drawer-cart span { position: absolute; right: -3px; top: -6px; background: #0088cc; color: white; border-radius: 50%; font-size: 10px; min-width: 14px; text-align: center; }
+  #header-component .instmaier-drawer-search { display: flex; align-items: center; margin: 16px 20px 12px; border: 1px solid #888; border-radius: 5px; min-height: 44px; }
+  #header-component .instmaier-drawer-search button { background: transparent; border: 0; color: #333; padding: 10px; display: flex; }
+  #header-component .instmaier-drawer-search button svg { width: 20px; height: 20px; }
+  #header-component .instmaier-drawer-search input { border: 0; background: transparent; flex: 1; min-width: 0; padding: 8px; font-size: 15px; color: #333; }
+  #header-component .menu-drawer__menu-item--mainlist { font-size: 16px; font-weight: 400; min-height: 38px; padding-block: 7px; }
+}
