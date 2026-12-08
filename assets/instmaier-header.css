@@ -53,3 +53,8 @@
   #header-component .instmaier-drawer-search input { border: 0; background: transparent; flex: 1; min-width: 0; padding: 8px; font-size: 15px; color: #333; }
   #header-component .menu-drawer__menu-item--mainlist { font-size: 16px; font-weight: 400; min-height: 38px; padding-block: 7px; }
 }
+/* Temporary GitHub synchronization test */
+
+#header-component {
+    border-bottom: 5px solid red !important;
+}
